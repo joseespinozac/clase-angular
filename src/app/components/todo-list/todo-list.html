@@ -2,19 +2,19 @@
     <h2>Mis tareas</h2>
     <ul>
         <li *ngFor="let todo of todos$ | async">
-            <div class="left">
-                <input type="checkbox">
-                <div class="meta">
-                    <strong>{{todo.title}}</strong>
-                    <p class="desc">{{todo.description}}</p>
-                    <small class="meta-time">Fecha de creación: {{todo.createdAt | date:'short'}}</small>
-                </div>
-
-            </div>
-            <div class="actions">
-                <button>Editar</button>
-                <button>Borrar</button>
-            </div>
+            <mat-card appearance="outlined">
+                <mat-card-header>
+                    <mat-card-title>{{todo.title}}</mat-card-title>
+                    <mat-card-subtitle>{{todo.description}}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-card-footer style="padding: 16px;">
+                    <small>Fecha de creación: {{todo.createdAt | date:'short'}}</small>
+                </mat-card-footer>
+                <mat-card-actions align="end">
+                    <button matButton>Editar</button>
+                    <button matButton>Borrar</button>
+                </mat-card-actions>
+            </mat-card>
         </li>
     </ul>
 </div>

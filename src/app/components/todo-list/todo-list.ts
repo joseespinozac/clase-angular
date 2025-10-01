@@ -4,10 +4,12 @@ import { Todo } from '../../models/todo.model';
 import { CommonModule } from '@angular/common';
 import { from, map, mergeMap, Observable, tap } from 'rxjs';
 import { toObservable } from '@angular/core/rxjs-interop';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-todo-list',
-  imports: [CommonModule],
+  imports: [CommonModule, MatCardModule, MatButtonModule],
   templateUrl: './todo-list.html',
   styleUrl: './todo-list.scss',
 })

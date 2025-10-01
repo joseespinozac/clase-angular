@@ -2,44 +2,54 @@
     <h3>Crear nueva tarea</h3>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
-        <div class="field">
-            <label>Titulo</label>
-            <input formControlName="title" type="text">
+        <mat-form-field appearance="fill">
+            <mat-label>Titulo</mat-label>
+            <input matInput formControlName="title" placeholder="Titulo de la tarea">
             @if (form.get('title')?.invalid && form.get('title')?.touched) {
-            <div class="error">Titulo invalido</div>
+            <mat-error>Title is <strong>required</strong></mat-error>
             }
+        </mat-form-field>
 
-        </div>
-        <div class="field">
-            <label>Descripcion</label>
-            <textarea formControlName="description" rows="4"></textarea>
+        <mat-form-field appearance="fill">
+            <mat-label>Descripcion</mat-label>
+            <textarea matInput formControlName="description" placeholder="Descripcion de la tarea" rows="4"></textarea>
             @if (form.get('description')?.invalid && form.get('description')?.touched) {
-            <div class="error">Descripcion invalida</div>
+            <mat-error>Description is <strong>required</strong></mat-error>
             }
-        </div>
-        <div class="field">
-            <label>Fecha de inicio</label>
-            <input formControlName="startDate" type="date">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha de inicio</mat-label>
+            <input matInput formControlName="startDate" [matDatepicker]="picker1"
+                placeholder="Selecciona una fecha de inicio">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
             @if (form.get('startDate')?.invalid && form.get('startDate')?.touched) {
-            <div class="error">Selecciona una fecha de inicio valida</div>
+            <mat-error>Start date is <strong>required</strong></mat-error>
             }
-        </div>
-        <div class="field">
-            <label>Fecha finalizacion</label>
-            <input formControlName="endDate" type="date">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Fecha finalizacion</mat-label>
+            <input matInput formControlName="endDate" [matDatepicker]="picker2"
+                placeholder="Selecciona una fecha de fin">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
             @if (form.get('endDate')?.invalid && form.get('endDate')?.touched) {
-            <div class="error">Selecciona una fecha de fin valida</div>
+            <mat-error>End date is <strong>required</strong></mat-error>
             }
-        </div>
-        <div class="field">
-            <label>Estatus</label>
-            <input formControlName="status" type="text" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Estatus</mat-label>
+            <input matInput formControlName="status" placeholder="Estatus de la tarea" />
             @if (form.get('status')?.invalid && form.get('status')?.touched) {
-            <div class="error">Selecciona un status valido</div>
+            <mat-error>Status is <strong>required</strong></mat-error>
             }
-        </div>
+        </mat-form-field>
+
         <div class="buttons">
-            <button type="submit">Crear</button>
+            <button type="submit" matButton>Crear</button>
         </div>
     </form>
 </div>
