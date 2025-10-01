@@ -1,0 +1,72 @@
+:root {
+    --gap: 1.5rem;
+    --bg-left: #f5f7fa;
+    --bg-right: #ffffff;
+}
+
+html,
+body,
+:root {
+    height: 100%;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    gap: var(--gap);
+    background: #eef2f6;
+}
+
+.left,
+.right {
+    width: 50%;
+    box-sizing: border-box;
+    padding: 2rem;
+}
+
+app-todo-list {
+    width: 100%;
+    box-sizing: border-box;
+}   
+
+app-todo-form {
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+}
+
+/* izquierda: lista */
+.left {
+    background: var(--bg-left);
+    overflow-y: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* derecha: formulario centrado en la mitad derecha */
+.right {
+    background: var(--bg-right);
+    display: flex;
+    align-items: center;
+    /* centra verticalmente */
+    justify-content: center;
+    /* centra horizontalmente en la mitad derecha */
+}
+
+/* respuesta mobile: apilar */
+@media (max-width: 800px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .left,
+    .right {
+        width: 100%;
+    }
+
+    .right {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+    }
+}

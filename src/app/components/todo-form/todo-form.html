@@ -1,0 +1,45 @@
+<div class="todo-form">
+    <h3>Crear nueva tarea</h3>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="field">
+            <label>Titulo</label>
+            <input formControlName="title" type="text">
+            @if (form.get('title')?.invalid && form.get('title')?.touched) {
+            <div class="error">Titulo invalido</div>
+            }
+
+        </div>
+        <div class="field">
+            <label>Descripcion</label>
+            <textarea formControlName="description" rows="4"></textarea>
+            @if (form.get('description')?.invalid && form.get('description')?.touched) {
+            <div class="error">Descripcion invalida</div>
+            }
+        </div>
+        <div class="field">
+            <label>Fecha de inicio</label>
+            <input formControlName="startDate" type="date">
+            @if (form.get('startDate')?.invalid && form.get('startDate')?.touched) {
+            <div class="error">Selecciona una fecha de inicio valida</div>
+            }
+        </div>
+        <div class="field">
+            <label>Fecha finalizacion</label>
+            <input formControlName="endDate" type="date">
+            @if (form.get('endDate')?.invalid && form.get('endDate')?.touched) {
+            <div class="error">Selecciona una fecha de fin valida</div>
+            }
+        </div>
+        <div class="field">
+            <label>Estatus</label>
+            <input formControlName="status" type="text" />
+            @if (form.get('status')?.invalid && form.get('status')?.touched) {
+            <div class="error">Selecciona un status valido</div>
+            }
+        </div>
+        <div class="buttons">
+            <button type="submit">Crear</button>
+        </div>
+    </form>
+</div>
